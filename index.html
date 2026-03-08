@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Mantenimiento de Computadoras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        /* Navegación */
+        nav {
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        nav button.active {
+            background: #764ba2;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Tarjetas de contenido */
+        .page {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .page h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .page p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .page ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .page li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-size: 1.1em;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .page li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        /* Imágenes */
+        .image-container {
+            width: 100%;
+            height: 300px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px dashed #667eea;
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder {
+            color: #999;
+            font-size: 1.2em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Secciones destacadas */
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .authors {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .authors h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .author-names {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .grade-info {
+            font-size: 1.2em;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            color: #f0f0f0;
+            font-weight: 600;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .page {
+                padding: 25px;
+            }
+            
+            nav button {
+                display: block;
+                width: 90%;
+                margin: 5px auto;
+            }
+
+            .author-names {
+                font-size: 1.2em;
+            }
+        }
+
+        /* Iconos decorativos */
+        .icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔧 Blog de Mantenimiento de Computadoras 💻</h1>
+        <p>Aprende a cuidar tu equipo como un profesional</p>
+    </header>
+
+    <nav>
+        <button onclick="showPage('preventivo-hardware')" class="active" id="btn-preventivo-hardware">
+            🛡️ Preventivo Hardware
+        </button>
+        <button onclick="showPage('correctivo-hardware')" id="btn-correctivo-hardware">
+            🔨 Correctivo Hardware
+        </button>
+        <button onclick="showPage('preventivo-software')" id="btn-preventivo-software">
+            🛡️ Preventivo Software
+        </button>
+        <button onclick="showPage('correctivo-software')" id="btn-correctivo-software">
+            🔨 Correctivo Software
+        </button>
+    </nav>
+
+    <div class="container">
+
+        <!-- PÁGINA 1: Mantenimiento Preventivo de Hardware -->
+        <div id="preventivo-hardware" class="page active">
+            <span class="badge">PÁGINA 1</span>
+            <h2><span class="icon">🛡️</span>Mantenimiento Preventivo de Hardware</h2>
+            
+            <div class="image-container">
+                    <img src="https://www.computronixco.com/wp-content/uploads/2021/10/mantenimiento-preventivo-00-Ejemplos-de-mantenimiento-preventivo-de-computadoras-para-hacer-en-casa.jpg" alt="descripción">
+            </div>
+
+            <div class="highlight-box">
+                <h4>¿Qué es?</h4>
+                <p>El mantenimiento preventivo de hardware es el <strong>conjunto de acciones que se realizan para evitar daños físicos</strong> en los componentes del computador y mantenerlo funcionando correctamente.</p>
+            </div>
+
+            <h3>🎯 Objetivo</h3>
+            <p>Prevenir fallas, aumentar la vida útil del equipo y mejorar su rendimiento.</p>
+
+            <h3>📋 Actividades Principales</h3>
+            <ul>
+                <li>Limpieza del teclado, pantalla y CPU</li>
+                <li>Eliminar polvo de ventiladores y tarjetas</li>
+                <li>Revisar cables y conexiones</li>
+                <li>Verificar el funcionamiento del disco duro y memoria RAM</li>
+                <li>Revisar la temperatura del equipo</li>
+                <li>Mantener el equipo en un lugar ventilado</li>
+            </ul>
+
+            <div class="image-container">
+                    <img src="https://imagenes.hobbyconsolas.com/files/image_1920_1080/uploads/imagenes/2023/04/25/690d1f8f322b9.jpeg" alt="">
+            </div>
+
+            <h3>⭐ Importancia</h3>
+            <ul>
+                <li>Evita daños en los componentes</li>
+                <li>Reduce costos de reparación</li>
+                <li>Mejora el rendimiento del computador</li>
+                <li>Aumenta la vida útil del equipo</li>
+            </ul>
+        </div>
+
+        <!-- PÁGINA 2: Mantenimiento Correctivo de Hardware -->
+        <div id="correctivo-hardware" class="page">
+            <span class="badge">PÁGINA 2</span>
+            <h2><span class="icon">🔨</span>Mantenimiento Correctivo de Hardware</h2>
+
+            <div class="image-container">
+                    <img src="https://www.computronixco.com/wp-content/uploads/2021/09/reparacion-de-software-y-hardware-de-computadores.jpg" alt="">
+            </div>
+
+            <div class="highlight-box">
+                <h4>¿Qué es?</h4>
+                <p>Es el mantenimiento que se realiza <strong>cuando el hardware ya presenta una falla o daño</strong>.</p>
+            </div>
+
+            <h3>🎯 Objetivo</h3>
+            <p>Reparar o reemplazar los componentes dañados para que el equipo vuelva a funcionar.</p>
+
+            <h3>🔧 Ejemplos</h3>
+            <ul>
+                <li>Cambio de disco duro dañado</li>
+                <li>Reemplazo de memoria RAM defectuosa</li>
+                <li>Reparación de fuente de poder</li>
+                <li>Cambio de ventiladores dañados</li>
+                <li>Reparación de pantalla o teclado</li>
+            </ul>
+
+            <div class="image-container">
+                    <img src="https://www.godaddy.com/resources/latam/wp-content/uploads/sites/4/2024/11/portada_memoria-ram_11zon.png" alt="">
+            </div>
+
+            <h3>⭐ Importancia</h3>
+            <ul>
+                <li>Permite recuperar el funcionamiento del equipo</li>
+                <li>Evita que el daño afecte otros componentes</li>
+                <li>Garantiza el uso normal del computador</li>
+            </ul>
+        </div>
+
+        <!-- PÁGINA 3: Mantenimiento Preventivo de Software -->
+        <div id="preventivo-software" class="page">
+            <span class="badge">PÁGINA 3</span>
+            <h2><span class="icon">🛡️</span>Mantenimiento Preventivo de Software</h2>
+
+            <div class="image-container">
+                    <img src="https://licendi.com/media/wysiwyg/microsoft_antivirus_defender_.jpg" alt="">
+            </div>
+
+            <div class="highlight-box">
+                <h4>¿Qué es?</h4>
+                <p>Son <strong>acciones que se realizan para evitar fallas</strong> en los programas y el sistema operativo.</p>
+            </div>
+
+            <h3>🎯 Objetivo</h3>
+            <p>Mantener el sistema rápido, seguro y funcionando correctamente.</p>
+
+            <h3>📋 Actividades Principales</h3>
+            <ul>
+                <li>Actualizar el sistema operativo</li>
+                <li>Instalar y actualizar antivirus</li>
+                <li>Eliminar virus y malware</li>
+                <li>Borrar archivos innecesarios o temporales</li>
+                <li>Desinstalar programas que no se usan</li>
+                <li>Hacer copias de seguridad (backup)</li>
+            </ul>
+
+            <div class="image-container">
+                    <img src="https://www.lapbytes.com/wp-content/uploads/2021/05/Diseno-sin-titulo-19-1.png" alt="">
+            </div>
+
+            <h3>⭐ Importancia</h3>
+            <ul>
+                <li>Mejora el rendimiento del computador</li>
+                <li>Protege la información</li>
+                <li>Reduce el riesgo de virus</li>
+            </ul>
+        </div>
+
+        <!-- PÁGINA 4: Mantenimiento Correctivo de Software -->
+        <div id="correctivo-software" class="page">
+            <span class="badge">PÁGINA 4</span>
+            <h2><span class="icon">🔨</span>Mantenimiento Correctivo de Software</h2>
+
+            <div class="image-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh887R6S6YUvQSYtbv9vCx_N1CG-hovv-WiQ&s" alt="">
+            </div>
+
+            <div class="highlight-box">
+                <h4>¿Qué es?</h4>
+                <p>Es el mantenimiento que se hace <strong>cuando el software presenta errores o deja de funcionar</strong>.</p>
+            </div>
+
+            <h3>🎯 Objetivo</h3>
+            <p>Corregir errores del sistema o programas.</p>
+
+            <h3>🔧 Ejemplos</h3>
+            <ul>
+                <li>Reinstalar el sistema operativo</li>
+                <li>Reparar programas que no abren</li>
+                <li>Eliminar virus que dañan el sistema</li>
+                <li>Recuperar archivos perdidos</li>
+                <li>Actualizar o reparar drivers</li>
+            </ul>
+
+            <div class="image-container">
+                <img src="https://www.softzone.es/app/uploads-softzone.es/2019/03/Windows-RE-Men%C3%BA-3.jpg" alt="">
+            </div>
+
+            <h3>⭐ Importancia</h3>
+            <ul>
+                <li>Permite que el sistema vuelva a funcionar</li>
+                <li>Corrige errores del computador</li>
+                <li>Mejora la estabilidad del sistema</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="authors">
+                <h3>✏️ Autores del Proyecto</h3>
+                <div class="author-names">
+                    Julian Camilo Cotes Marin<br>
+                    Sergio Manuel Roa Jimenez
+                </div>
+                <div class="grade-info">
+                    📚 Grado 9A Jornada Mañana 📚
+                </div>
+            </div>
+            <div class="copyright">
+                <p>💻 Blog creado para clase de Informática</p>
+                <p>© 2026 - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para cambiar entre páginas
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los botones
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Activar el botón correspondiente
+            document.getElementById('btn-' + pageId).classList.add('active');
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Animación de entrada al cargar
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
